@@ -1,17 +1,18 @@
 package tests;
 
 import org.junit.jupiter.api.Test;
+import pages.MainPage;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Selenide.*;
 
-public class GitHubTest {
+public class GitHubTest extends TestBase {
+    MainPage mainPage = new MainPage();
 
     @Test
     void shouldBeThePageEnterprizeTest() {
-        open("/");
-        $x("//button[contains(text(),'Solutions')]").hover();
-        $x("//a[contains(text(),'Enterprise')]").click();
-        $("h1#hero-section-brand-heading").shouldHave(text("The AI-powered developer platform"));
+        mainPage
+                .openPage()
+                .openSolutionsMenu()
+                .goToEnterprise()
+                .checkTitle();
     }
 }
